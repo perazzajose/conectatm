@@ -19,7 +19,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-marca">
           <Link to="/" className="footer-logo" aria-label="ConectaTuMundo, inicio"><Logo size={44} /><span>Conecta<br />Tu Mundo</span></Link>
-          <p>Ayudo a los comercios chicos de Uruguay a digitalizarse sin complicarse.</p>
+          <p>Web, Google Maps y redes para comercios de Uruguay.</p>
         </div>
         <nav className="footer-cols" aria-label="Pie de página">
           {RAMAS.map(r => (
@@ -38,17 +38,17 @@ export default function Footer() {
             </ul>
           </div>
         </nav>
-        <nav className="footer-zonas" aria-label="Departamentos">
-          <span>En todo Uruguay:</span>
-          <ul>
+        <details className="footer-zonas">
+          <summary>Por departamento</summary>
+          <nav aria-label="Departamentos"><ul>
             {DEPARTAMENTOS.map(d => <li key={d.id}><Link to={`/${d.id}`}>{d.nombre}</Link></li>)}
             <li><Link to="/chuy">Chuy</Link></li>
-          </ul>
-        </nav>
+          </ul></nav>
+        </details>
         <div className="footer-contacto">
           <a href={waLink()} target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_VISIBLE}</a>
           <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-          <span>En línea desde 2024 · © 2024–{new Date().getFullYear()} José</span>
+          <span>© 2024–{new Date().getFullYear()} ConectaTuMundo</span>
         </div>
       </div>
     </footer>

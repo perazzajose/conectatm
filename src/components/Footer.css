@@ -2,8 +2,11 @@
 .footer-inner{max-width:var(--ancho);margin:0 auto;display:flex;flex-direction:column;gap:2.2rem}
 .footer-logo{display:inline-flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-size:1.05rem}
 .footer-marca p{margin-top:.5rem;font-size:.95rem}
-.footer-zonas{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-size:.9rem;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem}
-.footer-zonas ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+/* Los 20 departamentos siguen en el HTML (los lee Google) pero plegados */
+.footer-zonas{font-size:.9rem;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem}
+.footer-zonas summary{cursor:pointer;color:rgba(255,255,255,.72);width:max-content}
+.footer-zonas summary:hover{color:#fff}
+.footer-zonas ul{margin-top:.8rem;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .8rem}
 .footer-zonas a{color:rgba(255,255,255,.72);text-decoration:none}
 .footer-zonas a:hover{color:#fff;text-decoration:underline}
 .footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1.2rem}
