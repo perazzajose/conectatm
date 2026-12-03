@@ -15,7 +15,7 @@ export default function Hero() {
       />
       <div className="hero-texto">
         <h1 id="hero-titulo">Tu comercio en internet, sin complicarte.</h1>
-        <p>Página web, Google Maps y redes para comercios chicos de Uruguay. Presupuesto cerrado y te responde una persona, no un bot.</p>
+        <p>Página web, Google Maps y redes para comercios chicos de Uruguay, con presupuesto cerrado.</p>
         <div className="hero-ctas">
           <a href={waLink('Hola José, tengo un comercio y quiero pedirte un presupuesto')} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp">
             <Icon size="20">{icons.whatsapp}</Icon> Pedir presupuesto
