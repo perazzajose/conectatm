@@ -1,11 +1,10 @@
 /* ── HERO: la foto de la plaza es lo único llamativo de la página ── */
 .hero{position:relative;padding:0;min-height:min(86svh,760px);display:flex;align-items:flex-end;overflow:hidden;background:var(--tinta)}
 .hero-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(34,22,43,.92) 0%,rgba(34,22,43,.55) 42%,rgba(34,22,43,0) 72%)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(34,22,43,.94) 0%,rgba(34,22,43,.72) 45%,rgba(34,22,43,.25) 70%,rgba(34,22,43,0) 88%)}
 .hero-texto{position:relative;z-index:1;width:100%;max-width:var(--ancho);margin:0 auto;padding:0 var(--gutter) 3rem;animation:heroEntra .7s ease-out both}
 .hero h1{color:#fff;max-width:21ch;font-size:clamp(2rem,6.6vw,3.7rem);font-weight:700;letter-spacing:-.02em;text-wrap:balance}
 .hero p{color:rgba(255,255,255,.88);font-size:1.1rem;margin-top:1rem;max-width:46ch}
-.hero .hero-etiqueta{display:inline-block;margin:0 0 1rem;padding:.35rem .8rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-size:.85rem;font-weight:600;letter-spacing:.02em}
 @keyframes heroEntra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
 /* ── RAMAS: el camino rojo de la foto sigue y pasa por las cuatro opciones ── */
@@ -23,26 +22,15 @@
 .camino:hover .camino-texto strong{color:var(--c)}
 .camino:hover .camino-flecha{transform:translateX(4px)}
 
-/* ── YA PODÉS USAR ── */
-/* Ómnibus en Montevideo bajo un velo baldosa: las tarjetas blancas quedan arriba */
-.disponibles{background:linear-gradient(rgba(239,235,229,.74),rgba(239,235,229,.88)),url('/fondos/disponibles.webp') center/cover no-repeat,var(--baldosa)}
-.disponibles-lista{list-style:none;display:grid;gap:1px;background:var(--baldosa-borde);border:1px solid var(--baldosa-borde)}
-.disponible{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;padding:1.2rem;background:var(--blanco);text-decoration:none;color:var(--tinta);height:100%}
-.disponible svg{grid-row:span 2;margin-top:.1rem}
-.disponible strong{font-size:1.08rem}
-.disponible span{color:var(--tinta-suave);font-size:.95rem}
-.disponible:hover strong{text-decoration:underline;text-underline-offset:3px}
-
 /* ── SOBRE JOSÉ ── */
-/* Faro de La Paloma (Rocha) bajo un velo del color tinta */
-.sobre{background:linear-gradient(rgba(34,22,43,.8),rgba(34,22,43,.55)),url('/fondos/rocha.webp') center 40%/cover no-repeat,var(--tinta);color:rgba(255,255,255,.85)}
+/* Fondo liso: la plaza del hero es la única foto de la portada */
+.sobre{background:var(--tinta);color:rgba(255,255,255,.85)}
 .sobre h2{color:#fff}
 .sobre-layout{display:grid;gap:2rem;align-items:center}
 .sobre-avatar{width:180px;height:180px;object-fit:cover;border-radius:50%}
 .sobre-texto p + p{margin-top:.9rem}
 
 @media(min-width:700px){
-  .disponibles-lista{grid-template-columns:repeat(3,1fr)}
   .sobre-layout{grid-template-columns:auto 1fr;gap:3rem}
   .sobre-avatar{width:220px;height:220px}
 }

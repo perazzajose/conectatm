@@ -36,6 +36,9 @@ img{max-width:100%;display:block}
 a{color:inherit}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--cielo);outline-offset:2px}
+::selection{background:var(--buganvilia-suave);color:var(--tinta)}
+input,select,textarea{accent-color:var(--tinta);caret-color:var(--buganvilia)}
+a{text-underline-offset:3px}
 
 h1,h2,h3{font-family:var(--font-display);color:var(--tinta);font-weight:700;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05}

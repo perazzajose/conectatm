@@ -2,26 +2,28 @@
 .footer-inner{max-width:var(--ancho);margin:0 auto;display:flex;flex-direction:column;gap:2.2rem}
 .footer-logo{display:inline-flex;align-items:center;gap:.6rem;color:#fff;text-decoration:none;font-family:var(--font-display);font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.05;font-size:1.05rem}
 .footer-marca p{margin-top:.5rem;font-size:.95rem}
-.footer-zonas{display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-size:.9rem;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem}
-.footer-zonas ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .8rem}
+/* Los 20 departamentos siguen en el HTML (los lee Google) pero plegados */
+.footer-zonas{font-size:.9rem;color:rgba(255,255,255,.55);border-top:1px solid rgba(255,255,255,.12);padding-top:1.4rem}
+.footer-zonas summary{cursor:pointer;color:rgba(255,255,255,.72);width:max-content}
+.footer-zonas summary:hover{color:#fff}
+.footer-zonas ul{margin-top:.8rem;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem .8rem}
 .footer-zonas a{color:rgba(255,255,255,.72);text-decoration:none}
 .footer-zonas a:hover{color:#fff;text-decoration:underline}
 .footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem 1.2rem}
-.footer-col-titulo{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;padding-bottom:.3rem;border-bottom:3px solid var(--c,rgba(255,255,255,.3));margin-bottom:.6rem}
+.footer-col-titulo{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:1.05rem;color:#fff;text-decoration:none;padding-bottom:.3rem;border-bottom:2px solid rgba(255,255,255,.3);margin-bottom:.6rem}
 .footer-cols ul{list-style:none;display:flex;flex-direction:column;gap:.35rem}
 .footer-cols a{color:rgba(255,255,255,.72);text-decoration:none}
 .footer-cols a:hover,.footer-contacto a:hover{color:#fff;text-decoration:underline}
 .footer-contacto{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.9rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.15)}
 .footer-contacto a{color:rgba(255,255,255,.85);text-decoration:none}
 
-/* Los colores de cada rama son oscuros: sobre la tinta usamos versiones claras (orden de RAMAS) */
-.footer-cols > div:nth-child(1){--c:#E7B8E0}
-.footer-cols > div:nth-child(2){--c:#9CC0E8}
-.footer-cols > div:nth-child(3){--c:rgba(255,255,255,.6)}
-.footer-cols > div:nth-child(4){--c:#8FC49A}
 
 @media(min-width:760px){
   .footer-inner{display:grid;grid-template-columns:1fr 2fr;gap:2.5rem}
   .footer-cols{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+}
+@media(min-width:1000px){
+  .footer-inner{grid-template-columns:1fr 3fr}
+  .footer-cols{grid-template-columns:repeat(5,1fr)}
   .footer-zonas,.footer-contacto{grid-column:1 / -1}
 }
