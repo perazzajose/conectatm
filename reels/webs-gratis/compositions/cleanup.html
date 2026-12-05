@@ -1,0 +1,77 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #cl-glow { position: absolute; left: -120px; top: 520px; width: 1320px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 143, 254, 0.32) 0%, rgba(42, 143, 254, 0) 62%); }
+    #cl-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    #cl-hook { position: absolute; left: 80px; right: 60px; top: 170px; color: #fff; font-weight: 900; font-size: 116px;
+      line-height: 1.0; letter-spacing: -0.035em; }
+    #cl-hook .w { display: inline-block; margin-right: 0.2em; }
+    #cl-hook .acc { color: #0ccdd9; }
+    .lbl { position: absolute; left: 80px; top: 196px; padding: 12px 24px; border-radius: 999px; background: #0ccdd9;
+      color: #0b1d3e; font-size: 32px; font-weight: 800; letter-spacing: 0.04em; }
+    .ttl { position: absolute; left: 80px; right: 70px; top: 284px; color: #fff; font-weight: 900; font-size: 86px;
+      line-height: 1.02; letter-spacing: -0.03em; }
+    .ttl .acc { color: #0ccdd9; }
+    #cl-card { position: absolute; left: 110px; top: 560px; width: 860px; height: 1123px; border-radius: 34px; overflow: hidden;
+      box-shadow: 0 50px 110px rgba(0,0,0,0.55); background: #fff; }
+    #cl-card img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+    #cl-cursor { position: absolute; left: 0; top: 0; width: 150px; height: 150px; border-radius: 50%;
+      border: 6px solid #ffffff; background: rgba(196, 255, 0, 0.35); }
+    .chip { position: absolute; padding: 18px 30px; border-radius: 20px; background: #ffffff; color: #0b1d3e;
+      font-size: 38px; font-weight: 800; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .chip span { color: #1766d1; }
+  </style>
+  <div id="root" data-composition-id="cleanup" data-width="1080" data-height="1920">
+    <div id="cl-glow"></div>
+    <div id="cl-handle">@conectatumundo</div>
+    <div id="cl-card" data-layout-allow-overflow>
+      <img id="cl-antes" src="assets/cleanup-antes.jpg" alt="Foto original" />
+      <img id="cl-pincel" src="assets/cleanup-pincel.jpg" alt="Foto con lo que se va a borrar marcado" />
+      <img id="cl-despues" src="assets/cleanup-despues.jpg" alt="Foto limpia" />
+      <div id="cl-cursor"></div>
+    </div>
+    <h1 id="cl-hook" data-layout-allow-overlap>
+      <span class="w" id="cl-h1">3</span><span class="w" id="cl-h2">webs</span><span class="w" id="cl-h3">gratis</span><br />
+      <span class="w" id="cl-h4">que</span><span class="w" id="cl-h5">parecen</span><br />
+      <span class="w acc" id="cl-h6">ilegales</span>
+    </h1>
+    <div class="lbl" id="cl-lbl">1 DE 3 · CLEANUP.PICTURES</div>
+    <h2 class="ttl" id="cl-ttl">Borrá lo que sobra<br /><span class="acc">de cualquier foto</span></h2>
+    <div class="chip" id="cl-chip" style="left: 150px; top: 1530px">Gratis <span>· hasta 720p</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const hook = ["#cl-h1", "#cl-h2", "#cl-h3", "#cl-h4", "#cl-h5", "#cl-h6"];
+    // Cuadro 0: título del gancho y la foto ya marcada para borrar
+    tl.fromTo("#cl-card", { y: 90, scale: 0.82, rotation: -4 }, { y: 60, scale: 0.84, rotation: -3, duration: 2.2, ease: "sine.inOut" }, 0);
+    tl.set("#cl-antes", { opacity: 1 }, 0);
+    tl.set("#cl-cursor", { opacity: 0 }, 0);
+    tl.fromTo("#cl-despues", { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 0.9);
+    tl.fromTo("#cl-h6", { scale: 1 }, { scale: 1.08, transformOrigin: "left center", duration: 1.2, ease: "sine.inOut" }, 0.6);
+    tl.fromTo("#cl-glow", { opacity: 0.5 }, { opacity: 1, duration: 1.2, ease: "power2.out" }, 0);
+    // Cambio al primer sitio: vuelve a la foto original
+    tl.to(hook, { opacity: 0, filter: "blur(10px)", duration: 0.18, stagger: 0.02, ease: "power2.in" }, 2.1);
+    tl.to("#cl-card", { y: 0, scale: 1, rotation: 0, duration: 0.55, ease: "expo.out" }, 2.2);
+    tl.to(["#cl-pincel", "#cl-despues"], { opacity: 0, duration: 0.25, ease: "power2.out" }, 2.25);
+    tl.fromTo("#cl-lbl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 2.4);
+    tl.fromTo("#cl-ttl", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 2.5);
+    // El pincel pasa de izquierda a derecha, como en la web
+    tl.set(["#cl-pincel"], { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, 3.05);
+    tl.fromTo("#cl-cursor", { opacity: 0, x: -40, y: 830, scale: 0.6 }, { opacity: 1, x: 40, y: 820, scale: 1, duration: 0.2, ease: "power2.out" }, 3.0);
+    tl.to("#cl-pincel", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.95, ease: "none" }, 3.2);
+    tl.to("#cl-cursor", { x: 760, y: 700, duration: 0.95, ease: "none" }, 3.2);
+    tl.to("#cl-cursor", { opacity: 0, scale: 0.6, duration: 0.2, ease: "power2.in" }, 4.2);
+    // "Clean": aparece la foto limpia
+    tl.set("#cl-despues", { opacity: 1, clipPath: "inset(0% 100% 0% 0%)" }, 4.5);
+    tl.to("#cl-despues", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power2.inOut" }, 4.55);
+    tl.to("#cl-card", { scale: 1.05, duration: 2.6, ease: "sine.inOut" }, 4.6);
+    tl.fromTo("#cl-chip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 5.4);
+    tl.to("#cl-chip", { scale: 1.06, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, 5.9);
+    tl.to("#cl-ttl", { scale: 1.04, transformOrigin: "left top", duration: 4, ease: "sine.inOut" }, 3.0);
+    // Salida
+    tl.to(["#cl-lbl", "#cl-ttl", "#cl-chip"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 7.35);
+    tl.to("#cl-card", { y: -1600, rotation: 3, duration: 0.42, ease: "power3.in" }, 7.38);
+    window.__timelines["cleanup"] = tl;
+  </script>
+</template>

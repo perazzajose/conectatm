@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #rd-glow { position: absolute; left: -100px; top: 520px; width: 1280px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 143, 254, 0.3) 0%, rgba(42, 143, 254, 0) 62%); }
+    #rd-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    .lbl { position: absolute; left: 80px; top: 196px; padding: 12px 24px; border-radius: 999px; background: #0ccdd9;
+      color: #0b1d3e; font-size: 32px; font-weight: 800; letter-spacing: 0.04em; }
+    .ttl { position: absolute; left: 80px; right: 70px; top: 284px; color: #fff; font-weight: 900; font-size: 86px;
+      line-height: 1.02; letter-spacing: -0.03em; }
+    .ttl .acc { color: #0ccdd9; }
+    #rd-phone { position: absolute; left: 246px; top: 520px; width: 588px; height: 1148px; border-radius: 64px;
+      border: 14px solid #05070d; background: #05070d; box-shadow: 0 50px 110px rgba(0,0,0,0.55); overflow: hidden; }
+    #rd-screen { position: absolute; left: 0; top: 0; width: 560px; height: 1120px; border-radius: 50px; overflow: hidden; }
+    #rd-1, #rd-2 { position: absolute; left: 0; top: 0; width: 560px; height: 1120px; }
+    #rd-orbit { position: absolute; left: 0px; top: 149px; width: 560px; height: 560px; border-radius: 50%;
+      border: 6px dashed rgba(12, 205, 217, 0.9); }
+    #rd-mark { position: absolute; left: 66px; top: 846px; width: 290px; height: 106px; border-radius: 18px;
+      border: 6px solid #0ccdd9; }
+    .chip { position: absolute; padding: 18px 30px; border-radius: 20px; background: #ffffff; color: #0b1d3e;
+      font-size: 38px; font-weight: 800; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .chip span { color: #1766d1; }
+  </style>
+  <div id="root" data-composition-id="radio" data-width="1080" data-height="1920">
+    <div id="rd-glow"></div>
+    <div id="rd-handle">@conectatumundo</div>
+    <div class="lbl" id="rd-lbl">3 DE 3 · RADIO.GARDEN</div>
+    <h2 class="ttl" id="rd-ttl">Radios del mundo<br /><span class="acc">en vivo</span></h2>
+    <div id="rd-phone" data-layout-allow-overflow>
+      <div id="rd-screen">
+        <img id="rd-1" src="assets/radio-1.jpg" alt="Radio Garden con Montevideo" />
+        <img id="rd-2" src="assets/radio-2.jpg" alt="Radio Garden girando el globo" />
+        <div id="rd-orbit"></div>
+        <div id="rd-mark"></div>
+      </div>
+    </div>
+    <div class="chip" id="rd-chip" style="left: 610px; top: 1080px">Gratis <span>· sin cuenta</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#rd-phone", { x: 1300, rotation: 6 }, { x: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#rd-lbl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 0.15);
+    tl.fromTo("#rd-ttl", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.25);
+    tl.to("#rd-ttl", { scale: 1.04, transformOrigin: "left top", duration: 3.6, ease: "sine.inOut" }, 0.6);
+    tl.set("#rd-2", { opacity: 0 }, 0);
+    tl.fromTo("#rd-phone", { scale: 1 }, { scale: 1.05, duration: 3.8, ease: "sine.inOut" }, 0.6);
+    // Montevideo: la radio que tenés más cerca
+    tl.fromTo("#rd-mark", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.7);
+    tl.to("#rd-mark", { opacity: 0, duration: 0.2, ease: "power2.in" }, 1.7);
+    // El globo gira: anillo que da vuelta y cambio de vista
+    tl.fromTo("#rd-orbit", { opacity: 0, rotation: 0, scale: 0.9 }, { opacity: 1, rotation: 200, scale: 1, duration: 1.4, ease: "power2.inOut" }, 1.75);
+    tl.to("#rd-2", { opacity: 1, duration: 0.5, ease: "power2.inOut" }, 2.1);
+    tl.to("#rd-orbit", { opacity: 0, rotation: 260, duration: 0.4, ease: "power2.in" }, 3.15);
+    tl.fromTo("#rd-chip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 2.6);
+    tl.to("#rd-chip", { scale: 1.06, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.1);
+    // Salida
+    tl.to(["#rd-lbl", "#rd-ttl", "#rd-chip"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 3.95);
+    tl.to("#rd-phone", { y: -1600, rotation: 3, duration: 0.42, ease: "power3.in" }, 3.98);
+    window.__timelines["radio"] = tl;
+  </script>
+</template>

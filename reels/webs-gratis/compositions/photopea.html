@@ -1,0 +1,72 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #pp-glow { position: absolute; left: -200px; top: 560px; width: 1480px; height: 1100px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(12, 205, 217, 0.2) 0%, rgba(12, 205, 217, 0) 62%); }
+    #pp-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    .lbl { position: absolute; left: 80px; top: 196px; padding: 12px 24px; border-radius: 999px; background: #0ccdd9;
+      color: #0b1d3e; font-size: 32px; font-weight: 800; letter-spacing: 0.04em; }
+    .ttl { position: absolute; left: 80px; right: 70px; top: 284px; color: #fff; font-weight: 900; font-size: 86px;
+      line-height: 1.02; letter-spacing: -0.03em; }
+    .ttl .acc { color: #0ccdd9; }
+    #pp-win { position: absolute; left: 40px; top: 580px; width: 1000px; height: 1004px; border-radius: 30px; overflow: hidden;
+      background: #2b2b2b; box-shadow: 0 50px 110px rgba(0,0,0,0.55); }
+    #pp-bar { position: absolute; left: 0; top: 0; right: 0; height: 58px; background: #1c1c1c; }
+    .dot { position: absolute; top: 20px; width: 18px; height: 18px; border-radius: 50%; }
+    #pp-url { position: absolute; left: 150px; top: 11px; height: 36px; width: 520px; border-radius: 10px; background: #333;
+      color: #cfcfcf; font-size: 28px; line-height: 36px; padding-left: 20px; }
+    #pp-view { position: absolute; left: 0; top: 58px; width: 1000px; height: 946px; overflow: hidden; }
+    #pp-nuevo, #pp-editor { position: absolute; left: 0; top: 0; width: 1000px; }
+    #pp-ring { position: absolute; left: 208px; top: 312px; width: 140px; height: 172px; border-radius: 16px;
+      border: 7px solid #0ccdd9; }
+    .chip { position: absolute; padding: 18px 30px; border-radius: 20px; background: #ffffff; color: #0b1d3e;
+      font-size: 38px; font-weight: 800; box-shadow: 0 20px 50px rgba(0,0,0,0.35); }
+    .chip span { color: #1766d1; }
+  </style>
+  <div id="root" data-composition-id="photopea" data-width="1080" data-height="1920">
+    <div id="pp-glow"></div>
+    <div id="pp-handle">@conectatumundo</div>
+    <div class="lbl" id="pp-lbl">2 DE 3 · PHOTOPEA.COM</div>
+    <h2 class="ttl" id="pp-ttl">Photoshop gratis<br /><span class="acc">en el navegador</span></h2>
+    <div id="pp-win" data-layout-allow-overflow>
+      <div id="pp-bar">
+        <div class="dot" style="left: 26px; background: #ff5f57"></div>
+        <div class="dot" style="left: 56px; background: #febc2e"></div>
+        <div class="dot" style="left: 86px; background: #28c840"></div>
+        <div id="pp-url">photopea.com</div>
+      </div>
+      <div id="pp-view">
+        <div id="pp-zoom">
+          <img id="pp-nuevo" src="assets/pea-nuevo.jpg" alt="Proyecto nuevo con tamaños para redes" />
+          <div id="pp-ring"></div>
+        </div>
+        <img id="pp-editor" src="assets/pea-editor.jpg" alt="Editor de Photopea con capas y herramientas" />
+      </div>
+    </div>
+    <div class="chip" id="pp-chip" style="left: 80px; top: 1500px">Gratis <span>· con publicidad</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pp-win", { y: 1300, rotation: 3 }, { y: 0, rotation: 0, duration: 0.6, ease: "expo.out" }, 0);
+    tl.fromTo("#pp-lbl", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 0.15);
+    tl.fromTo("#pp-ttl", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.25);
+    tl.to("#pp-ttl", { scale: 1.04, transformOrigin: "left top", duration: 4.6, ease: "sine.inOut" }, 0.6);
+    tl.set("#pp-editor", { opacity: 0 }, 0);
+    tl.fromTo("#pp-zoom", { scale: 1 }, { scale: 1.04, transformOrigin: "278px 398px", duration: 0.7, ease: "sine.inOut" }, 0);
+    // Acercamiento al tamaño de historia de Instagram
+    tl.fromTo("#pp-ring", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 0.8);
+    tl.to("#pp-zoom", { scale: 2.2, duration: 0.9, ease: "power3.inOut" }, 1.0);
+    tl.to("#pp-ring", { scale: 1.07, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 1.9);
+    tl.to("#pp-zoom", { scale: 2.3, duration: 0.6, ease: "sine.inOut" }, 1.9);
+    // Se crea el proyecto: aparece el editor
+    tl.to("#pp-zoom", { opacity: 0, scale: 1.6, duration: 0.35, ease: "power2.in" }, 2.5);
+    tl.fromTo("#pp-editor", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, transformOrigin: "50% 40%", duration: 0.45, ease: "expo.out" }, 2.65);
+    tl.to("#pp-editor", { scale: 1.08, duration: 2.2, ease: "sine.inOut" }, 3.1);
+    tl.fromTo("#pp-chip", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, 3.2);
+    tl.to("#pp-chip", { scale: 1.06, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.7);
+    // Salida
+    tl.to(["#pp-lbl", "#pp-ttl", "#pp-chip"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 4.95);
+    tl.to("#pp-win", { x: -1500, rotation: -3, duration: 0.42, ease: "power3.in" }, 4.98);
+    window.__timelines["photopea"] = tl;
+  </script>
+</template>
