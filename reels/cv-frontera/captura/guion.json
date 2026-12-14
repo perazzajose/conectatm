@@ -1,0 +1,101 @@
+{
+  "nombre": "cv-frontera-demo",
+  "escenas": [
+    {
+      "tipo": "pagina",
+      "ruta": "/laboral/cv",
+      "pasos": [
+        {
+          "accion": "ir-a",
+          "texto": "Paso a paso",
+          "pausa": 0.3
+        },
+        {
+          "accion": "tocar",
+          "texto": "Paso a paso",
+          "pausa": 0.4
+        },
+        {
+          "accion": "escribir",
+          "selector": "#paso-nombre",
+          "valor": "Lucía Fernández"
+        },
+        {
+          "accion": "escribir",
+          "selector": "#paso-cargo",
+          "valor": "Vendedora"
+        },
+        {
+          "accion": "escribir",
+          "selector": "#paso-telefono",
+          "valor": "099 000 000"
+        },
+        {
+          "accion": "escribir",
+          "selector": "#paso-ubicacion",
+          "valor": "Chuy, Rocha"
+        },
+        {
+          "accion": "tocar",
+          "texto": "Siguiente",
+          "pausa": 0.5
+        },
+        {
+          "accion": "escribir",
+          "selector": "#paso-perfil",
+          "valor": "Me gusta el trato con la gente. Hablo español y portugués y busco trabajo en ventas."
+        },
+        {
+          "accion": "tocar",
+          "texto": "Siguiente",
+          "pausa": 0.5
+        },
+        {
+          "accion": "tocar",
+          "texto": "Agregar un trabajo",
+          "pausa": 0.3
+        },
+        {
+          "accion": "escribir",
+          "valor": "Tienda de ropa",
+          "selector": ".cv-pasos input[id^=\"experiencia-\"][id$=\"-titulo\"]"
+        },
+        {
+          "accion": "escribir",
+          "valor": "Vendedora",
+          "selector": ".cv-pasos input[id^=\"experiencia-\"][id$=\"-subtitulo\"]"
+        },
+        {
+          "accion": "tocar",
+          "texto": "Siguiente",
+          "pausa": 0.5
+        },
+        {
+          "accion": "tocar",
+          "texto": "Siguiente",
+          "pausa": 0.5
+        },
+        {
+          "accion": "tocar",
+          "texto": "Agregar un idioma",
+          "pausa": 0.3
+        },
+        {
+          "accion": "escribir",
+          "valor": "Portugués",
+          "selector": ".cv-pasos input[id^=\"idioma-\"]"
+        },
+        {
+          "accion": "tocar",
+          "texto": "Siguiente",
+          "pausa": 0.8
+        },
+        {
+          "accion": "tocar",
+          "texto": "Ver cómo quedó",
+          "pausa": 2.0
+        }
+      ]
+    }
+  ]
+}
