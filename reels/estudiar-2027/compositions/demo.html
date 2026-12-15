@@ -1,0 +1,58 @@
+<template>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 800px at 50% 55%, #74509f 0%, #5c3d8a 60%, #4a2f73 100%); overflow: hidden; font-family: "IBM Plex Sans", sans-serif; color: #ffffff; }
+    .arroba { position: absolute; right: 60px; top: 70px; font-size: 30px; color: rgba(255,255,255,0.85); }
+    .pill { position: absolute; left: 80px; top: 178px; height: 54px; padding: 0 26px; border-radius: 999px; background: #171d58; font-size: 32px; font-weight: 700; letter-spacing: 0.08em; display: flex; align-items: center; white-space: nowrap; }
+    .tit { position: absolute; left: 80px; right: 60px; top: 250px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; text-transform: uppercase; transform-origin: left center; }
+    .tit .pt { display: block; color: #c4a8e8; font-size: 70px; margin-top: 8px; }
+    .puntos { position: absolute; width: 200px; height: 120px; background-image: radial-gradient(circle, rgba(255,255,255,0.55) 5px, transparent 6px); background-size: 40px 40px; }
+    #marco { position: absolute; left: 86px; top: 500px; width: 908px; height: 1169px; border-radius: 44px; background: #171d58; box-shadow: 30px 30px 0 rgba(23,29,88,0.35); }
+    #pantalla { position: absolute; left: 14px; top: 14px; width: 880px; height: 1141px; border-radius: 32px; overflow: hidden; background: #fff; }
+    #vid { width: 880px; height: 1141px; object-fit: cover; }
+    #cuenta { position: absolute; right: 60px; top: 178px; height: 54px; padding: 0 22px; border-radius: 999px; background: #1f8f4e; font-size: 32px; font-weight: 700; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .c { position: relative; display: inline-block; width: 46px; height: 40px; }
+    .c span { position: absolute; left: 0; top: 0; line-height: 40px; }
+    .t { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div class="arroba">@conectatumundo</div>
+    <div class="pill" id="d-pill">CONECTATUMUNDO.NET</div>
+    <div id="cuenta"><span class="c"><span id="c15">15</span><span id="c8">8</span></span><span>opciones</span></div>
+    <h1 class="tit t" id="t1">Elegí tu zona<span class="pt">Tocá Rocha</span></h1>
+    <h1 class="tit t" id="t2">8 opciones<span class="pt">Todas gratis</span></h1>
+    <h1 class="tit t" id="t3">Liceo, UTU<span class="pt">y universidad</span></h1>
+    <h1 class="tit t" id="t4">Docente y trabajo<span class="pt">y becas</span></h1>
+    <div id="marco"><div id="pantalla">
+      <video id="vid" class="clip" src="assets/demo.mp4" data-start="0" data-duration="8.6" muted playsinline></video>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#marco", { scale: 0.3, opacity: 0, y: 120 }, { scale: 1, opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#d-pill", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.05);
+    tl.fromTo("#cuenta", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.3);
+    tl.set("#c8", { opacity: 0 }, 0);
+    // El contador sigue al de la página: 15 en total, 8 al tocar Rocha
+    tl.to("#c15", { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, 2.0);
+    tl.fromTo("#c8", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 2.15);
+    tl.to("#cuenta", { scale: 1.2, duration: 0.12, ease: "power2.out" }, 2.15);
+    tl.to("#cuenta", { scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.27);
+    const pasos = [[0, "#t1"], [2.15, "#t2"], [4.3, "#t3"], [6.4, "#t4"]];
+    pasos.forEach(([t, id], i) => {
+      if (i > 0) tl.to(pasos[i - 1][1], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+      tl.fromTo(id, { opacity: 0, y: 24, filter: "blur(10px)", scale: 1 }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, t);
+      const fin = i < pasos.length - 1 ? pasos[i + 1][0] - 0.2 : 8.6;
+      tl.to(id, { scale: 1.05, duration: Math.max(0.3, fin - t - 0.3), ease: "sine.inOut" }, t + 0.3);
+    });
+    tl.set("#vid", { scale: 1, transformOrigin: "50% 35%" }, 0);
+    tl.to("#vid", { scale: 1.08, duration: 2.0, ease: "sine.inOut", transformOrigin: "50% 30%" }, 0);
+    tl.to("#vid", { scale: 1, duration: 0.4, ease: "power2.out" }, 2.0);
+    tl.to("#vid", { scale: 1.06, duration: 5.8, ease: "sine.inOut", transformOrigin: "50% 40%" }, 2.45);
+    tl.to(["#cuenta"], { opacity: 0, duration: 0.2 }, 8.3);
+    tl.to("#marco", { scale: 0.82, opacity: 0, duration: 0.3, ease: "power3.in" }, 8.3);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

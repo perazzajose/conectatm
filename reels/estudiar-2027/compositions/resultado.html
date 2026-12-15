@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "IBM Plex Sans"; src: url("assets/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Oswald"; src: url("assets/fonts/oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 800px at 50% 55%, #74509f 0%, #5c3d8a 60%, #4a2f73 100%); overflow: hidden; font-family: "IBM Plex Sans", sans-serif; color: #ffffff; }
+    .arroba { position: absolute; right: 60px; top: 70px; font-size: 30px; color: rgba(255,255,255,0.85); }
+    .pill { position: absolute; left: 80px; top: 178px; height: 54px; padding: 0 26px; border-radius: 999px; background: #171d58; font-size: 32px; font-weight: 700; letter-spacing: 0.08em; display: flex; align-items: center; white-space: nowrap; }
+    .tit { position: absolute; left: 80px; right: 60px; top: 250px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; text-transform: uppercase; transform-origin: left center; }
+    .tit .pt { display: block; color: #c4a8e8; font-size: 70px; margin-top: 8px; }
+    .puntos { position: absolute; width: 200px; height: 120px; background-image: radial-gradient(circle, rgba(255,255,255,0.55) 5px, transparent 6px); background-size: 40px 40px; }
+    .fila { position: absolute; left: 70px; width: 940px; height: 150px; border-radius: 26px; background: #ffffff; color: #2b1d4a; display: flex; align-items: center; gap: 24px; padding: 0 30px; box-shadow: 14px 14px 0 rgba(23,29,88,0.35); }
+    .fila .et { flex: none; width: 300px; font-family: "Oswald", sans-serif; font-weight: 700; font-size: 40px; line-height: 1.05; text-transform: uppercase; color: #74509f; }
+    .fila .op { font-size: 40px; font-weight: 700; line-height: 1.15; }
+    .fila .op i { display: block; font-style: normal; font-weight: 400; font-size: 30px; color: #5a4d6e; }
+  </style>
+  <div id="root" data-composition-id="resultado" data-width="1080" data-height="1920">
+    <div class="puntos" id="p1" style="left:40px;top:1560px"></div>
+    <div class="arroba">@conectatumundo</div>
+    <div class="pill" id="r-pill" style="background:#1f8f4e">✓ LAS 8, GRATIS</div>
+    <h1 class="tit" id="r-tit">Una para cada caso<span class="pt">Elegí la tuya</span></h1>
+    <div class="fila" id="f1" style="top:520px"><div class="et">Terminar el liceo</div><div class="op">Liceos públicos<i>y Becas 3F</i></div></div>
+    <div class="fila" id="f2" style="top:690px"><div class="et">Carrera técnica</div><div class="op">UTU<i>Desde los 12 años</i></div></div>
+    <div class="fila" id="f3" style="top:860px"><div class="et">Universidad</div><div class="op">CURE, Udelar<i>Sede Rocha</i></div></div>
+    <div class="fila" id="f4" style="top:1030px"><div class="et">Ser docente</div><div class="op">Formación en Educación<i>IFD de Rocha</i></div></div>
+    <div class="fila" id="f5" style="top:1200px"><div class="et">Para el trabajo</div><div class="op">Cursos de INEFOP<i>Mayores de 18</i></div></div>
+    <div class="fila" id="f6" style="top:1370px"><div class="et">Becas</div><div class="op">Yo Estudio y Trabajo<i>y Fondo de Solidaridad</i></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#r-pill", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: "power3.out" }, 0.05);
+    tl.fromTo("#r-tit", { y: 24, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.1);
+    tl.to("#r-tit", { scale: 1.05, duration: 5.8, ease: "sine.inOut" }, 0.4);
+    // Las tarjetas bajan una por una, como la lista de la página
+    ["#f1","#f2","#f3","#f4","#f5","#f6"].forEach((f, i) => {
+      tl.fromTo(f, { y: -120, opacity: 0, scale: 1.08 }, { y: 0, opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 0.35 + i * 0.55);
+      tl.fromTo(f + " .et", { x: -20 }, { x: 0, duration: 0.3, ease: "power3.out" }, 0.45 + i * 0.55);
+    });
+    tl.to(["#f1","#f2","#f3","#f4","#f5","#f6"], { x: 10, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.08, ease: "sine.inOut" }, 4.0);
+    tl.to(["#f1 .op","#f2 .op","#f3 .op","#f4 .op","#f5 .op","#f6 .op"], { scale: 1.06, duration: 0.25, yoyo: true, repeat: 1, stagger: 0.1, ease: "sine.inOut", transformOrigin: "0% 50%" }, 5.1);
+    tl.fromTo("#p1", { y: 0 }, { y: -80, duration: 6.6, ease: "none" }, 0);
+    tl.to(["#r-pill","#r-tit","#f1","#f2","#f3","#f4","#f5","#f6"], { y: -1600, duration: 0.4, ease: "power3.in", stagger: 0.02 }, 6.1);
+    window.__timelines["resultado"] = tl;
+  </script>
+</template>

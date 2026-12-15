@@ -1,0 +1,18 @@
+{
+  "nombre": "estudiar-2027-demo",
+  "escenas": [
+    {
+      "tipo": "pagina",
+      "ruta": "/estudios",
+      "pasos": [
+        { "accion": "esperar", "segundos": 1.2 },
+        { "accion": "ir-a", "selector": ".estudios-filtros", "margen": 140, "segundos": 1.0, "pausa": 0.5 },
+        { "accion": "tocar", "selector": ".estudios-filtros button:has-text('Rocha')", "pausa": 1.2 },
+        { "accion": "bajar", "pixeles": 420, "segundos": 1.4, "pausa": 0.6 },
+        { "accion": "bajar", "pixeles": 520, "segundos": 1.6, "pausa": 0.6 },
+        { "accion": "bajar", "pixeles": 520, "segundos": 1.6, "pausa": 0.6 },
+        { "accion": "bajar", "pixeles": 520, "segundos": 1.6, "pausa": 1.0 }
+      ]
+    }
+  ]
+}
