@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    #root { position: absolute; inset: 0; background: #1e2528; overflow: hidden; font-family: "Barlow", sans-serif; color: #ffffff; }
+    .arroba { position: absolute; right: 60px; top: 70px; font-size: 30px; color: rgba(255,255,255,0.85); }
+    .cartel { position: absolute; background: #0f6b4f; border-radius: 22px; box-shadow: inset 0 0 0 6px #0f6b4f, inset 0 0 0 10px #ffffff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; color: #fff; }
+    .carril { position: absolute; top: -200px; width: 14px; height: 2400px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.55) 0 90px, transparent 90px 200px); }
+    .amarilla { position: absolute; width: 12px; background: #f2c230; }
+    #c-izq { left: 36px; } #c-der { right: 36px; }
+    #tit { left: 80px; right: 80px; top: 140px; height: 300px; }
+    .t { position: absolute; left: 0; right: 0; top: 46px; text-align: center; opacity: 0; }
+    .t b { display: block; font-size: 104px; line-height: 0.95; }
+    .t span { display: block; margin-top: 14px; font-family: "Barlow", sans-serif; font-weight: 600; text-transform: none; font-size: 46px; color: #e2eee8; }
+    #marco { position: absolute; left: 86px; top: 490px; width: 908px; height: 1180px; border-radius: 44px; background: #f2c230; }
+    #pantalla { position: absolute; left: 12px; top: 12px; width: 884px; height: 1156px; border-radius: 34px; overflow: hidden; background: #fff; }
+    #vid { width: 884px; height: 1156px; object-fit: cover; object-position: 50% 0%; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div class="carril" id="c-izq"></div><div class="carril" id="c-der"></div>
+    <div class="arroba">@conectatumundo</div>
+    <div class="cartel" id="tit">
+      <div class="t" id="t1"><b>La guía del Chuy</b><span>Gratis, en tu celular</span></div>
+      <div class="t" id="t2"><b>¿Migraciones?</b><span>Para moverte en la ciudad, no</span></div>
+      <div class="t" id="t3"><b>3 monedas</b><span>Reales, pesos y dólares</span></div>
+      <div class="t" id="t4"><b>¿Dónde ir?</b><span>Playa y fortalezas, en km</span></div>
+    </div>
+    <div id="marco"><div id="pantalla">
+      <video id="vid" class="clip" src="assets/demo.mp4" data-start="0" data-duration="8.2" muted playsinline></video>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Los carriles corren hacia abajo: se avanza por la avenida mientras se lee la guía
+    tl.fromTo(["#c-izq", "#c-der"], { y: 0 }, { y: 600, duration: 8.2, ease: "none" }, 0);
+    tl.fromTo("#marco", { y: 1300 }, { y: 0, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#tit", { scale: 0.8, y: -60 }, { scale: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    const pasos = [[0, "#t1"], [2.4, "#t2"], [4.5, "#t3"], [5.9, "#t4"]];
+    pasos.forEach(([t, id], i) => {
+      if (i > 0) tl.to(pasos[i - 1][1], { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, t - 0.18);
+      tl.fromTo(id, { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, t);
+    });
+    tl.to("#tit", { scale: 1.04, duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.4);
+    tl.set("#vid", { transformOrigin: "50% 30%" }, 0);
+    tl.to("#vid", { scale: 1.07, duration: 1.8, ease: "sine.inOut" }, 0);
+    tl.to("#vid", { scale: 1, duration: 0.4, ease: "power2.out" }, 1.8);
+    tl.to("#vid", { scale: 1.06, duration: 5.6, ease: "sine.inOut", transformOrigin: "50% 45%" }, 2.3);
+    tl.to("#marco", { scale: 0.82, opacity: 0, duration: 0.3, ease: "power3.in" }, 7.9);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    #root { position: absolute; inset: 0; background: #1e2528; overflow: hidden; font-family: "Barlow", sans-serif; color: #ffffff; }
+    .arroba { position: absolute; right: 60px; top: 70px; font-size: 30px; color: rgba(255,255,255,0.85); }
+    .cartel { position: absolute; background: #0f6b4f; border-radius: 22px; box-shadow: inset 0 0 0 6px #0f6b4f, inset 0 0 0 10px #ffffff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; color: #fff; }
+    .carril { position: absolute; top: -200px; width: 14px; height: 2400px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.55) 0 90px, transparent 90px 200px); }
+    .amarilla { position: absolute; width: 12px; background: #f2c230; }
+    #calzada { position: absolute; left: 470px; top: 0; width: 140px; height: 1920px; background: #2b3438; }
+    #am1 { left: 523px; top: 0; height: 1920px; width: 10px; } #am2 { left: 547px; top: 0; height: 1920px; width: 10px; }
+    #c-izq { left: 488px; } #c-der { left: 578px; }
+    #c-izq, #c-der { width: 8px; }
+    #mojon { position: absolute; right: 60px; top: 150px; width: 150px; height: 170px; border-radius: 20px 20px 10px 10px; background: #f2f4f1; color: #1e2528; text-align: center; font-family: "Barlow Condensed", sans-serif; font-weight: 700; border: 4px solid #1e2528; box-shadow: 0 0 0 4px #f2f4f1; }
+    #mojon small { display: block; font-size: 38px; margin-top: 10px; }
+    #mojon .n { position: absolute; left: 0; right: 0; top: 56px; font-size: 90px; line-height: 1; }
+    #rtit { position: absolute; left: 60px; top: 160px; font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 100px; line-height: 0.95; text-transform: uppercase; }
+    #rtit span { display: block; font-size: 52px; color: #f2c230; }
+    .s { width: 900px; left: 90px; height: 230px; padding: 34px 44px 0; }
+    .s b { display: block; font-size: 82px; line-height: 0.95; }
+    .s span { display: block; margin-top: 12px; font-family: "Barlow", sans-serif; font-weight: 600; text-transform: none; font-size: 42px; color: #e2eee8; }
+    #s1 { top: 420px; } #s2 { top: 680px; } #s3 { top: 940px; } #s4 { top: 1200px; }
+    #fuente { position: absolute; left: 190px; right: 190px; top: 1470px; padding: 12px 0; border-radius: 999px; background: #1e2528; font-size: 34px; color: #e2eee8; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="resultado" data-width="1080" data-height="1920">
+    <div id="calzada"></div>
+    <div class="amarilla" id="am1"></div><div class="amarilla" id="am2"></div>
+    <div class="carril" id="c-izq"></div><div class="carril" id="c-der"></div>
+    <div class="arroba">@conectatumundo</div>
+    <h1 id="rtit">Lo básico<span>antes de cruzar</span></h1>
+    <div id="mojon"><small>km</small><span class="n" id="n0">0</span><span class="n" id="n10">10</span></div>
+    <div class="cartel s" id="s1"><b>Se cruza caminando</b><span>Sin migración para moverte en la ciudad</span></div>
+    <div class="cartel s" id="s2"><b>Reales, pesos o dólares</b><span>Preguntá a qué cambio te los toman</span></div>
+    <div class="cartel s" id="s3"><b>Free shops</b><span>Venden a turistas extranjeros</span></div>
+    <div class="cartel s" id="s4"><b>Barra del Chuy</b><span>La playa más cerca, a 10 km</span></div>
+    <p id="fuente">Cada dato con su fuente en la guía</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(["#c-izq", "#c-der"], { y: 0 }, { y: 1000, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#rtit", { x: -40, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0);
+    tl.fromTo("#mojon", { y: -200 }, { y: 0, duration: 0.45, ease: "back.out(1.6)" }, 0.1);
+    tl.set("#n10", { opacity: 0 }, 0);
+    // Los carteles aparecen como en la ruta: uno por uno, desde el costado
+    ["#s1", "#s2", "#s3", "#s4"].forEach((id, i) => {
+      const t = 0.5 + i * 1.15, dx = i % 2 ? 1100 : -1100;
+      tl.fromTo(id, { x: dx, rotate: i % 2 ? 4 : -4 }, { x: 0, rotate: 0, duration: 0.45, ease: "expo.out" }, t);
+      tl.to(id, { scale: 1.04, duration: 0.15, ease: "power2.out" }, t + 0.45);
+      tl.to(id, { scale: 1, duration: 0.25, ease: "back.out(2)" }, t + 0.6);
+    });
+    // El mojón pasa de km 0 a km 10 cuando aparece la Barra del Chuy
+    tl.to("#n0", { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, 3.95);
+    tl.fromTo("#n10", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(2)" }, 4.1);
+    tl.to("#mojon", { scale: 1.15, duration: 0.12 }, 4.1);
+    tl.to("#mojon", { scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.22);
+    tl.fromTo("#fuente", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
+    // Mientras se lee: los carteles laten de a uno
+    ["#s1", "#s2", "#s3", "#s4"].forEach((id, i) => tl.to(id, { scale: 1.03, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.9 + i * 0.4));
+    tl.to("#rtit", { scale: 1.05, duration: 2.0, ease: "sine.inOut", transformOrigin: "left center" }, 4.4);
+    tl.to(["#s1", "#s2", "#s3", "#s4", "#rtit", "#mojon", "#fuente"], { y: -1600, duration: 0.4, ease: "power3.in", stagger: 0.03 }, 6.35);
+    window.__timelines["resultado"] = tl;
+  </script>
+</template>

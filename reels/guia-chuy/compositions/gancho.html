@@ -1,0 +1,61 @@
+<template>
+  <style>
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Barlow Condensed"; src: url("assets/fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+    @font-face { font-family: "Barlow"; src: url("assets/fonts/barlow-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+    #root { position: absolute; inset: 0; background: #1e2528; overflow: hidden; font-family: "Barlow", sans-serif; color: #ffffff; }
+    .arroba { position: absolute; right: 60px; top: 70px; font-size: 30px; color: rgba(255,255,255,0.85); }
+    .cartel { position: absolute; background: #0f6b4f; border-radius: 22px; box-shadow: inset 0 0 0 6px #0f6b4f, inset 0 0 0 10px #ffffff; font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; color: #fff; }
+    .carril { position: absolute; top: -200px; width: 14px; height: 2400px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.55) 0 90px, transparent 90px 200px); }
+    .amarilla { position: absolute; width: 12px; background: #f2c230; }
+    #lado-uy, #lado-br { position: absolute; top: 0; bottom: 0; width: 540px; }
+    #lado-uy { left: 0; background: linear-gradient(90deg, #2b3438, #1e2528); }
+    #lado-br { right: 0; background: linear-gradient(270deg, #2b3438, #1e2528); }
+    #doble { position: absolute; left: 518px; top: 0; width: 44px; height: 1920px; transform-origin: 50% 0%; }
+    #doble i { position: absolute; top: 0; bottom: 0; width: 12px; background: #f2c230; }
+    #doble i:first-child { left: 0; } #doble i:last-child { right: 0; }
+    .pais { position: absolute; top: 960px; width: 440px; font-family: "Barlow Condensed", sans-serif; }
+    .pais b { display: block; font-size: 96px; font-weight: 700; text-transform: uppercase; line-height: 1; }
+    .pais span { display: block; font-size: 44px; color: #c9d2d4; margin-top: 10px; }
+    #p-uy { left: 50px; text-align: left; } #p-br { right: 50px; text-align: right; }
+    .bandera { position: absolute; top: 840px; width: 150px; height: 100px; border-radius: 10px; overflow: hidden; }
+    #b-uy { left: 50px; background: repeating-linear-gradient(to bottom, #fff 0 11.1px, #2f5fb5 11.1px 22.2px); }
+    #b-uy::after { content: ""; position: absolute; left: 0; top: 0; width: 66px; height: 55px; background: #fff radial-gradient(circle, #f2c230 15px, transparent 16px); }
+    #b-br { right: 50px; background: #1e8f4e; }
+    #b-br::before { content: ""; position: absolute; left: 25px; top: 10px; width: 100px; height: 80px; background: #f2c230; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+    #b-br::after { content: ""; position: absolute; left: 55px; top: 30px; width: 40px; height: 40px; border-radius: 50%; background: #2f3f9c; }
+    #sign { left: 70px; right: 70px; top: 230px; height: 500px; padding: 56px 40px 0; text-align: center; }
+    #sign .q { display: block; font-size: 150px; line-height: 0.95; }
+    #sign .s { display: block; margin-top: 26px; font-family: "Barlow", sans-serif; font-weight: 600; text-transform: none; font-size: 50px; color: #e2eee8; }
+    #nota { position: absolute; left: 190px; right: 190px; top: 1290px; padding: 18px 0; border-radius: 999px; background: #1e2528; border: 3px solid #f2c230; text-align: center; font-size: 46px; font-weight: 600; color: #fff; }
+    #nota em { font-style: normal; color: #f2c230; }
+  </style>
+  <div id="root" data-composition-id="gancho" data-width="1080" data-height="1920">
+    <div id="lado-uy"></div><div id="lado-br"></div>
+    <div id="doble"><i></i><i></i></div>
+    <div class="bandera" id="b-uy"></div><div class="bandera" id="b-br"></div>
+    <div class="pais" id="p-uy"><b>Uruguay</b><span>Avenida Brasil</span></div>
+    <div class="pais" id="p-br"><b>Brasil</b><span>Avenida Uruguai</span></div>
+    <div class="arroba">@conectatumundo</div>
+    <div class="cartel" id="sign"><span class="q">¿Venís al Chuy?</span><span class="s">Una ciudad, dos países</span></div>
+    <p id="nota">La avenida es la <em>frontera</em></p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // La doble amarilla es la frontera: se dibuja de arriba abajo (ya visible en el cuadro 0)
+    tl.fromTo("#doble", { scaleY: 0.35 }, { scaleY: 1, duration: 0.7, ease: "power2.out" }, 0);
+    tl.fromTo("#sign", { scale: 1.06 }, { scale: 1, duration: 0.5, ease: "power3.out" }, 0);
+    tl.to("#sign", { scale: 1.04, duration: 1.6, ease: "sine.inOut" }, 0.5);
+    tl.fromTo(["#p-uy", "#b-uy"], { x: -16, opacity: 0.7 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0);
+    tl.fromTo(["#p-br", "#b-br"], { x: 16, opacity: 0.7 }, { x: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.1);
+    tl.fromTo("#nota", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.35);
+    tl.to("#nota", { scale: 1.06, duration: 1.6, ease: "sine.inOut" }, 0.65);
+    // Salida: los dos países se abren desde la línea y el cartel sube (pasa a ser el título de la demo)
+    tl.to(["#lado-uy", "#p-uy", "#b-uy"], { x: -700, duration: 0.4, ease: "power3.in" }, 2.2);
+    tl.to(["#lado-br", "#p-br", "#b-br"], { x: 700, duration: 0.4, ease: "power3.in" }, 2.2);
+    tl.to("#nota", { opacity: 0, duration: 0.2 }, 2.2);
+    tl.to("#sign", { y: -110, scale: 0.8, duration: 0.4, ease: "power3.in" }, 2.2);
+    window.__timelines["gancho"] = tl;
+  </script>
+</template>

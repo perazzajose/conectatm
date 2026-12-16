@@ -1,0 +1,19 @@
+{
+  "nombre": "guia-chuy-demo",
+  "escenas": [
+    {
+      "tipo": "pagina",
+      "ruta": "/chuy",
+      "pasos": [
+        { "accion": "esperar", "segundos": 1.4 },
+        { "accion": "ir-a", "selector": ".ch-avenida", "margen": 120, "segundos": 1.0, "pausa": 0.6 },
+        { "accion": "ir-a", "selector": ".ch-indice", "margen": 60, "segundos": 1.0, "pausa": 0.5 },
+        { "accion": "tocar", "selector": ".ch-indice a[href='#migraciones']", "pausa": 1.4 },
+        { "accion": "bajar", "pixeles": 380, "segundos": 1.4, "pausa": 0.6 },
+        { "accion": "ir-a", "selector": "#monedas", "margen": 40, "segundos": 1.0, "pausa": 1.0 },
+        { "accion": "ir-a", "selector": "#donde-ir", "margen": 40, "segundos": 1.2, "pausa": 0.6 },
+        { "accion": "bajar", "pixeles": 420, "segundos": 1.4, "pausa": 1.0 }
+      ]
+    }
+  ]
+}
