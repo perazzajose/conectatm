@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #rs-glow { position: absolute; left: -200px; top: 500px; width: 1480px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 143, 254, 0.26) 0%, rgba(42, 143, 254, 0) 62%); }
+    #rs-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    .wd { position: absolute; top: 166px; height: 66px; border-radius: 999px; background: #0ccdd9; color: #0b1d3e;
+      font-size: 34px; font-weight: 800; line-height: 66px; text-align: center; letter-spacing: 0.03em; }
+    #rs-title { position: absolute; left: 80px; right: 60px; top: 262px; color: #fff; font-weight: 900; font-size: 80px;
+      line-height: 1.02; letter-spacing: -0.03em; }
+    #rs-title .acc { color: #0ccdd9; }
+    .cd { position: absolute; left: 80px; width: 920px; height: 330px; perspective: 1800px; }
+    .in { position: absolute; inset: 0; transform-style: preserve-3d; }
+    .fc { position: absolute; inset: 0; border-radius: 28px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; justify-content: center; padding: 0 48px; }
+    .fr { background: #132a55; border: 6px solid #0ccdd9; color: #fff; }
+    .fr .w { font-size: 108px; font-weight: 900; letter-spacing: -0.02em; }
+    .fr .q { position: absolute; right: 48px; top: 96px; width: 130px; height: 130px; border-radius: 50%; background: #0ccdd9;
+      color: #0b1d3e; font-size: 84px; font-weight: 900; text-align: center; line-height: 130px; }
+    .bk { background: #ffffff; transform: rotateY(180deg); box-shadow: 0 30px 70px rgba(0,0,0,0.4); }
+    .bk .k { color: #1766d1; font-size: 34px; font-weight: 900; letter-spacing: 0.08em; }
+    .bk .v { color: #0b1d3e; font-size: 64px; font-weight: 800; line-height: 1.08; margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="result" data-width="1080" data-height="1920">
+    <div id="rs-glow"></div>
+    <div id="rs-handle">@conectatumundo</div>
+    <div class="wd" id="rs-w1" style="left: 80px; width: 250px">DOMINIO</div>
+    <div class="wd" id="rs-w2" style="left: 348px; width: 150px">SEO</div>
+    <div class="wd" id="rs-w3" style="left: 516px; width: 150px">POS</div>
+    <div class="wd" id="rs-w4" style="left: 684px; width: 240px">LA NUBE</div>
+    <h1 id="rs-title">Dicho fácil,<br /><span class="acc">como en la web</span></h1>
+    <div class="cd" id="rs-c1" style="top: 470px"><div class="in" data-layout-allow-overlap id="rs-i1">
+      <div class="fc fr"><div class="w">DOMINIO</div><div class="q">?</div></div>
+      <div class="fc bk"><div class="k">DOMINIO</div><div class="v">La dirección de tu sitio</div></div>
+    </div></div>
+    <div class="cd" id="rs-c2" style="top: 840px"><div class="in" data-layout-allow-overlap id="rs-i2">
+      <div class="fc fr"><div class="w">SEO</div><div class="q">?</div></div>
+      <div class="fc bk"><div class="k">SEO</div><div class="v">Lo que hace que te encuentren en Google</div></div>
+    </div></div>
+    <div class="cd" id="rs-c3" style="top: 1210px"><div class="in" data-layout-allow-overlap id="rs-i3">
+      <div class="fc fr"><div class="w">POS</div><div class="q">?</div></div>
+      <div class="fc bk"><div class="k">POS</div><div class="v">La maquinita para cobrar con tarjeta</div></div>
+    </div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Las palabras encendidas de la demo siguen arriba; LA NUBE se va
+    tl.to("#rs-w4", { opacity: 0, scale: 0.7, duration: 0.25, ease: "power2.in" }, 0.05);
+    tl.fromTo("#rs-title", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.1);
+    // Cada tarjeta sale de su palabra
+    [["#rs-c1", 205, -365], ["#rs-c2", 423, -735], ["#rs-c3", 591, -1105]].forEach(([s, cx, dy], i) => {
+      tl.fromTo(s, { x: cx - 540, y: dy + 33 - 165, scale: 0.2, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.5, ease: "expo.out" }, 0.25 + i * 0.15);
+    });
+    // Se dan vuelta: del término técnico a la explicación del glosario
+    [["#rs-i1", 1.1], ["#rs-i2", 2.6], ["#rs-i3", 4.1]].forEach(([s, t], i) => {
+      tl.fromTo(s, { rotationY: 0 }, { rotationY: 180, duration: 0.6, ease: "power2.inOut" }, t);
+      tl.to("#rs-c" + (i + 1), { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, t + 0.55);
+      tl.to("#rs-w" + (i + 1), { scale: 1.15, duration: 0.2, yoyo: true, repeat: 1, ease: "sine.inOut" }, t + 0.3);
+    });
+    tl.to("#rs-title", { scale: 1.05, transformOrigin: "left top", duration: 6.2, ease: "sine.inOut" }, 0.45);
+    tl.to(["#rs-c1", "#rs-c3"], { y: -10, duration: 1.0, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.8);
+    tl.to("#rs-c2", { y: 10, duration: 1.0, yoyo: true, repeat: 1, ease: "sine.inOut" }, 4.8);
+    // Salida
+    tl.to(["#rs-title", "#rs-w1", "#rs-w2", "#rs-w3"], { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 6.78);
+    tl.to("#rs-c1", { x: -1600, duration: 0.4, ease: "power3.in" }, 6.78);
+    tl.to("#rs-c2", { x: 1600, duration: 0.4, ease: "power3.in" }, 6.8);
+    tl.to("#rs-c3", { x: -1600, duration: 0.4, ease: "power3.in" }, 6.82);
+    window.__timelines["result"] = tl;
+  </script>
+</template>

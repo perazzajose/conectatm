@@ -1,0 +1,54 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #hk-glow { position: absolute; left: -200px; top: 420px; width: 1480px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(42, 143, 254, 0.30) 0%, rgba(42, 143, 254, 0) 62%); }
+    #hk-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    #hk-title { position: absolute; left: 80px; right: 60px; top: 190px; color: #fff; font-weight: 900; font-size: 132px;
+      line-height: 1.0; letter-spacing: -0.04em; }
+    #hk-title .acc { color: #0ccdd9; }
+    .jg { position: absolute; padding: 18px 30px; border: 5px solid #ffffff; border-radius: 18px; background: #132a55;
+      color: #fff; font-size: 56px; font-weight: 900; letter-spacing: 0.02em; white-space: nowrap; }
+    #hk-card { position: absolute; left: 80px; top: 1340px; width: 920px; padding: 30px 40px; border-radius: 28px; background: #ffffff;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.45); }
+    #hk-card .k { color: #1766d1; font-size: 36px; font-weight: 900; letter-spacing: 0.06em; }
+    #hk-card .v { color: #0b1d3e; font-size: 58px; font-weight: 800; line-height: 1.1; margin-top: 8px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-glow"></div>
+    <div id="hk-handle">@conectatumundo</div>
+    <h1 id="hk-title">¿Te hablan<br /><span class="acc">en chino?</span></h1>
+    <div class="jg" id="hk-j1" style="left: 90px; top: 520px">DOMINIO</div>
+    <div class="jg" id="hk-j2" style="left: 640px; top: 560px">SEO</div>
+    <div class="jg" id="hk-j3" style="left: 380px; top: 720px">LA NUBE</div>
+    <div class="jg" id="hk-j4" style="left: 70px; top: 900px">POS</div>
+    <div class="jg" id="hk-j5" style="left: 330px; top: 960px">WHATSAPP BUSINESS</div>
+    <div class="jg" id="hk-j6" style="left: 720px; top: 800px">WMS</div>
+    <div class="jg" id="hk-j7" style="left: 160px; top: 1140px">SITIO WEB</div>
+    <div id="hk-card" data-layout-allow-overflow>
+      <div class="k">SEO =</div>
+      <div class="v">Lo que hace que te encuentren en Google</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const J = ["#hk-j1", "#hk-j2", "#hk-j3", "#hk-j4", "#hk-j5", "#hk-j6", "#hk-j7"];
+    const rot = [-8, 6, -3, 9, -5, -10, 4];
+    // Cuadro 0: las palabras raras ya están, y abajo una ya traducida
+    J.forEach((s, i) => {
+      tl.fromTo(s, { rotation: rot[i], y: 0 }, { rotation: -rot[i] * 0.6, y: (i % 2 ? -26 : 22), duration: 2.1, ease: "sine.inOut" }, 0);
+    });
+    // Confusión: tres palabras tiemblan, una por vez
+    [["#hk-j1", 0.4], ["#hk-j2", 0.9], ["#hk-j5", 1.4]].forEach(([s, t]) => {
+      tl.to(s, { scale: 1.14, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, t);
+    });
+    tl.fromTo("#hk-title", { scale: 1 }, { scale: 1.05, transformOrigin: "left top", duration: 2.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-card", { y: 0, rotation: -1.5 }, { y: -14, rotation: 0.5, duration: 2.1, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-glow", { opacity: 0.6 }, { opacity: 1, duration: 1.4, ease: "power2.out" }, 0);
+    // Las palabras se van abajo: entran al celular de la escena siguiente
+    tl.to("#hk-title", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 2.15);
+    tl.to("#hk-card", { y: 700, opacity: 0, duration: 0.35, ease: "power3.in" }, 2.15);
+    tl.to(J, { x: 0, y: 900, scale: 0.35, opacity: 0, duration: 0.4, stagger: 0.02, ease: "power3.in" }, 2.15);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

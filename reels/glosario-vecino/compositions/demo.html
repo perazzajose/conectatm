@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #0b1d3e; overflow: hidden; font-family: "Inter", sans-serif; }
+    #dm-glow { position: absolute; left: -200px; top: 700px; width: 1480px; height: 1200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(12, 205, 217, 0.20) 0%, rgba(12, 205, 217, 0) 62%); }
+    #dm-handle { position: absolute; right: 70px; top: 96px; color: rgba(255,255,255,0.85); font-size: 30px; font-weight: 600; }
+    .wd { position: absolute; top: 166px; height: 66px; border: 4px solid rgba(255,255,255,0.45); border-radius: 999px;
+      color: rgba(255,255,255,0.75); font-size: 34px; font-weight: 800; line-height: 58px; text-align: center; letter-spacing: 0.03em; }
+    .wd .on { position: absolute; inset: -4px; border-radius: 999px; background: #0ccdd9; color: #0b1d3e; line-height: 66px; opacity: 0; }
+    #dm-title { position: absolute; left: 80px; right: 60px; top: 262px; color: #fff; font-weight: 900; font-size: 80px;
+      line-height: 1.02; letter-spacing: -0.03em; }
+    #dm-title .acc { color: #0ccdd9; }
+    #dm-card { position: absolute; left: 40px; top: 460px; width: 1000px; height: 1204px; border-radius: 30px; overflow: hidden;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.55); background: #f4f2ee; border: 6px solid #0ccdd9; }
+    #dm-card video { position: absolute; left: -6px; top: -6px; width: 1000px; height: 1204px; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div id="dm-glow"></div>
+    <div id="dm-handle">@conectatumundo</div>
+    <div class="wd" id="dm-w1" style="left: 80px; width: 250px">DOMINIO<div class="on" id="dm-o1">DOMINIO</div></div>
+    <div class="wd" id="dm-w2" style="left: 348px; width: 150px">SEO<div class="on" id="dm-o2">SEO</div></div>
+    <div class="wd" id="dm-w3" style="left: 516px; width: 150px">POS<div class="on" id="dm-o3">POS</div></div>
+    <div class="wd" id="dm-w4" style="left: 684px; width: 240px">LA NUBE<div class="on" id="dm-o4">LA NUBE</div></div>
+    <h1 id="dm-title">Te lo explico<br /><span class="acc">como a un vecino</span></h1>
+    <div id="dm-card" data-layout-allow-overflow>
+      <video id="dm-vid" class="clip" src="assets/demo.mp4" data-start="0" data-duration="7.36" muted playsinline></video>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#dm-card", { y: 1500 }, { y: 0, duration: 0.55, ease: "expo.out" }, 0);
+    tl.fromTo(["#dm-w1", "#dm-w2", "#dm-w3", "#dm-w4"], { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.06, ease: "power3.out" }, 0.1);
+    tl.fromTo("#dm-title", { opacity: 0, y: 24, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 0.25);
+    // Cada palabra se enciende cuando la página abre su explicación
+    [[1, 0.75], [2, 2.65], [3, 4.1], [4, 6.2]].forEach(([i, t]) => {
+      tl.fromTo("#dm-o" + i, { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+    });
+    tl.to("#dm-card", { scale: 1.03, duration: 6.4, ease: "sine.inOut" }, 0.55);
+    tl.to("#dm-title", { scale: 1.05, transformOrigin: "left top", duration: 6.4, ease: "sine.inOut" }, 0.55);
+    // Salida: el celular baja; las palabras encendidas quedan para la escena siguiente
+    tl.to("#dm-title", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 7.0);
+    tl.to("#dm-card", { y: 1600, duration: 0.4, ease: "power3.in" }, 7.2);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>
